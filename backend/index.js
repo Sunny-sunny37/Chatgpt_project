@@ -23,13 +23,21 @@ try {
     const connection= await pool.getConnection();
     connection.release(); 
 // console.log("db connected");
+const PORT = process.env.PORT || 3888;
 
-       app.listen(3888, err => {
-if(err){
-    throw err;
-}
-         console.log("server is running");
-       });
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
+
+
+
+
+//        app.listen(3888, err => {
+// if(err){
+//     throw err;
+// }
+//          console.log("server is running");
+//        });
 } catch (error) {
     console.error("erorr starting server", error.message);
 }  
