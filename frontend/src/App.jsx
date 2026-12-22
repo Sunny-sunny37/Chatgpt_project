@@ -6,7 +6,7 @@ import MessageList from './components/MessageList/MessageList';
 import ChatInput from './components/ChatInput/ChatInput';
 import './App.css';
 
-const API_BASE_URL = 'http://localhost:3777/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3888";
 
 function App() {
   const [conversations, setConversations] = useState([]);
@@ -27,9 +27,7 @@ function App() {
 // fectch from back
   const fetchConversations = async () => {
     try {
-      const response = await axios.get(
-        `http://localhost:3888/api/chat/conversion`,
-      );
+      const response = await axios.get(`${API_BASE_URL}/api/chat/conversion`);
       if (response.data.success) {
         setConversations(response.data.data);
       }
