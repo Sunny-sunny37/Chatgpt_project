@@ -48,12 +48,14 @@ import express from "express";
 import pool from "./DB/db.config.js";
 import mainRouter from "./src/api/main.routes.js";
 import { errorHandler } from "./src/middleware/error-hundler.js";
+import { ensureUsersTable } from "./src/api/user/service/user.service.js";
+import { ensureChatTables } from "./src/api/chat/service/chat.service.js";
 import cors from "cors";
 
 const app = express();
 
 // Middleware
-app.use(express.json());
+app.use(express.json({ limit: "15mb" }));
 
 // Allow local frontend and deployed Vercel frontend
 const allowedOrigins = [
@@ -92,6 +94,12 @@ async function startserver() {
     connection.release();
 
     console.log("TiDB connected successfully!");
+
+    await ensureUsersTable();
+    console.log("Users table ready.");
+
+    await ensureChatTables();
+    console.log("Chat tables ready.");
 
     app.listen(PORT, "0.0.0.0", () => {
       console.log(`Server is running on port ${PORT}`);

@@ -5,6 +5,33 @@
   flex-direction: column;
   padding: 12px;
   border-right: 1px solid var(--border-color);
+  transition: width 0.2s ease, padding 0.2s ease;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.collapsed {
+  width: 68px;
+  padding: 12px 8px;
+}
+
+.collapsed .header {
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.collapsed .item {
+  justify-content: center;
+  padding: 10px;
+}
+
+.collapsed .user {
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.collapsed .signOutBtn {
+  padding: 9px;
 }
 
 .header {
@@ -45,7 +72,6 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  flex: 1;
 }
 
 .item {
@@ -61,12 +87,96 @@
   transition: background-color 0.2s;
 }
 
+.navButton {
+  width: 100%;
+  background: none;
+  border: none;
+  font-family: inherit;
+  text-align: left;
+}
+
+.activeNavItem {
+  background-color: var(--bg-hover);
+}
+
 .item:hover {
   background-color: var(--bg-hover);
 }
 
+.recentsSection {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.recentsTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0 12px 8px;
+}
+
+.recentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.emptyRecents {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 8px 12px;
+}
+
+.recentItem {
+  width: 100%;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 12px;
+  text-align: left;
+  transition: background-color 0.15s;
+}
+
+.recentItem:hover {
+  background-color: var(--bg-hover);
+}
+
+.activeRecentItem {
+  background-color: var(--bg-hover);
+  font-weight: 500;
+}
+
+.recentIcon {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.recentTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .footer {
   margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -78,7 +188,6 @@
   gap: 10px;
   padding: 10px;
   border-radius: 8px;
-  cursor: pointer;
 }
 
 .user:hover {
@@ -89,25 +198,54 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background-color: #3b82f6;
+  background-color: var(--accent-color);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 12px;
   font-weight: 600;
+  flex-shrink: 0;
 }
 
 .userInfo {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
 }
 
 .userName {
   font-size: 14px;
   font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .userPlan {
   font-size: 12px;
   color: var(--text-secondary);
+}
+
+.signOutBtn {
+  width: 100%;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.signOutBtn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
 }
