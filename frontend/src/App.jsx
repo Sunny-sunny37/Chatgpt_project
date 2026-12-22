@@ -6,7 +6,10 @@ import MessageList from './components/MessageList/MessageList';
 import ChatInput from './components/ChatInput/ChatInput';
 import './App.css';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3888";
+//const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3888";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:3888"
+).replace(/\/+$/, "");
 
 function App() {
   const [conversations, setConversations] = useState([]);
@@ -48,7 +51,8 @@ function App() {
 
     try {
       const response = await axios.post(
-        `http://localhost:3888/api/chat/conversion`,
+        // `http://localhost:3888/api/chat/conversion`,
+        `${API_BASE_URL}/api/chat/conversion`,
         {
           question,
         },
